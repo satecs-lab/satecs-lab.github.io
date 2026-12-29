@@ -1,4 +1,3 @@
-// 생성 파일: newsite/_meta/build_site.py 가 newsite/ 자료로 만듭니다. 직접 고치지 말고 스크립트를 다시 실행하세요.
 const projects = [
  {
   "id": "proj-2025-40-kasa-space-talent-vleo-leo-uav",
@@ -365,6 +364,16 @@ const projects = [
 const publications = {
  "국내전문학술지": [
   {
+   "id": "pub-2026-dom-45-stability-analysis-scansar-descalloping-azimuth-radiometric",
+   "title": "장면 균질성에 따른 방위 방향 방사 기준선 기반 ScanSAR Scalloping 보정 안정성 분석",
+   "cite": "김평주, 정지환, 민규보, 이우경 · 한국전자파학회논문지, 제37권 4호, 2026년",
+   "year": "2026",
+   "doi": "10.5515/kjkiees.2026.37.4.342",
+   "url": "https://doi.org/10.5515/kjkiees.2026.37.4.342",
+   "pdf": "https://www.jkiees.org/download/download_pdf?pid=jkiees-37-4-342",
+   "image": "./media/publications/pub-2026-dom-45-stability-analysis-scansar-descalloping-azimuth-radiometric.jpg"
+  },
+  {
    "id": "pub-2026-dom-22-adaptive-blockweighted-minimumentropy-autofocus-global-sar",
    "title": "SAR 영상의 전역 품질 개선을 위한 적응형 블록 가중 최소 엔트로피 자동초점 기법",
    "cite": "유용선 (Yong-Sun Yoo), 이찬희 (Chanhee Lee), 이우경 (Woo-Kyung Lee) · 한국전자파학회논문지, 제37권 3호, 2026년",
@@ -385,14 +394,14 @@ const publications = {
    "image": "./media/publications/pub-2026-dom-23-estimating-bridge-natural-frequencies-phase-timeseries.jpg"
   },
   {
-   "id": "pub-2026-dom-45-stability-analysis-scansar-descalloping-azimuth-radiometric",
-   "title": "장면 균질성에 따른 방위 방향 방사 기준선 기반 ScanSAR Scalloping 보정 안정성 분석",
-   "cite": "김평주, 정지환, 민규보, 이우경 · 한국전자파학회논문지, 제37권 4호, 2026년",
-   "year": "2026",
-   "doi": "10.5515/kjkiees.2026.37.4.342",
-   "url": "https://doi.org/10.5515/kjkiees.2026.37.4.342",
-   "pdf": "https://www.jkiees.org/download/download_pdf?pid=jkiees-37-4-342",
-   "image": "./media/publications/pub-2026-dom-45-stability-analysis-scansar-descalloping-azimuth-radiometric.jpg"
+   "id": "pub-2025-dom-integrated-compressive-sensing-autofocus",
+   "title": "SAR 영상 형성을 위한 압축센싱과 자동초점 결합 기법",
+   "cite": "조찬희, 변정일, 이우경, 최지훈 · 한국전자파학회논문지, 제36권 12호, 2025년",
+   "year": "2025",
+   "doi": "10.5515/KJKIEES.2025.36.12.1224",
+   "url": "https://www.jkiees.org/archive/view_article?pid=jkiees-36-12-1224",
+   "pdf": "https://www.jkiees.org/download/download_pdf?pid=jkiees-36-12-1224",
+   "image": null
   },
   {
    "id": "pub-2025-dom-24-joint-sparsitybased-compressive-sensing-improved-target",
@@ -476,7 +485,7 @@ const publications = {
   },
   {
    "id": "pub-2021-dom-01-adaptive-cs-drone-sar-concealed-target",
-   "title": "적응형 압축센싱 기반의 드론 SAR 시스템을 이용한 저피탐 은폐물 탐지",
+   "title": "적응형 압축센싱 기반의 드론 SAR 시스템을 이용한 저피탐 은폐 표적물 탐지",
    "cite": "천형일, 조휘정, 반인모, 이우경 · 한국전자파학회논문지, 제32권 11호, 2021년 11월",
    "year": "2021",
    "doi": "10.5515/KJKIEES.2021.32.11.990",
@@ -507,7 +516,7 @@ const publications = {
   {
    "id": "pub-2021-dom-04-dtv-passive-radar-drone",
    "title": "DTV 방송 신호를 사용한 드론 탐지 수동형 레이다의 구현",
-   "cite": "천형일, 이새미, 이상민, 문민정, 이우경 · 한국전자파학회논문지, 제32권 3호, 2021년 3월",
+   "cite": "천형일, 이새미, 이상민, 문민정, 이우경, 이훈 · 한국전자파학회논문지, 제32권 3호, 2021년 3월",
    "year": "2021",
    "doi": "10.5515/KJKIEES.2021.32.3.277",
    "url": "https://doi.org/10.5515/KJKIEES.2021.32.3.277",
@@ -607,7 +616,7 @@ const publications = {
   {
    "id": "pub-2017-dom-09-isar-small-drone-detection",
    "title": "ISAR 영상 기반 소형 드론 탐지 구현",
-   "cite": "이기웅, 김범승, 문민정, 송정환, 정철호, 이우경, 송용규 · 한국전자파학회논문지, 제28권 2호, 2017년 2월",
+   "cite": "이기웅, 송경민, 송정환, 정철호, 이우경, 이명진, 송용규 · 한국전자파학회논문지, 제28권 2호, 2017년 2월",
    "year": "2017",
    "doi": "10.5515/KJKIEES.2017.28.2.159",
    "url": "https://doi.org/10.5515/KJKIEES.2017.28.2.159",
@@ -676,7 +685,7 @@ const publications = {
   },
   {
    "id": "pub-2015-dom-14-statistical-sar-change-detection",
-   "title": "통계분포에 기반한 고해상도 SAR 영상의 변화탐지 알고리즘 구현",
+   "title": "통계분포에 기반한 고해상도 SAR 영상의 변화탐지 알고리즘 구현 및 적용",
    "cite": "이기웅, 강서리, 김아름, 송경민, 이우경 · 대한원격탐사학회지, 제31권 3호, 2015년 6월",
    "year": "2015",
    "doi": "10.7780/kjrs.2015.31.3.3",
@@ -873,7 +882,7 @@ const publications = {
    "year": "2025",
    "doi": "10.1016/j.dibe.2025.100769",
    "url": "https://doi.org/10.1016/j.dibe.2025.100769",
-   "pdf": "https://doi.org/10.1016/j.dibe.2025.100769",
+   "pdf": null,
    "image": null
   },
   {
@@ -959,6 +968,96 @@ const publications = {
  ],
  "학술회의 발표": [
   {
+   "id": "pub-2026-conf-kidet-mmwave",
+   "title": "다채널 mmWave FMCW 레이다 기반 드론 2차원 SAR 형상복원 및 영상 품질 분석",
+   "cite": "이남석, 이승형, 이우경 · 한국국방기술학회 추계학술대회 · 포스터 B08 · 논문 72 · 2026",
+   "year": "2026",
+   "doi": null,
+   "url": null,
+   "pdf": null,
+   "image": null
+  },
+  {
+   "id": "pub-2026-conf-kidet-rtk",
+   "title": "RTK 측위 정보를 이용한 드론 SAR 영상의 간섭 긴밀도 개선",
+   "cite": "임성만, 채수빈, 정지환, 이우경 · 한국국방기술학회 추계학술대회 · 포스터 B09 · 논문 73 · 2026",
+   "year": "2026",
+   "doi": null,
+   "url": null,
+   "pdf": null,
+   "image": null
+  },
+  {
+   "id": "pub-2026-conf-eusar-joint-sparsity",
+   "title": "Multistatic SAR via Joint Sparsity Compressive Sensing for Back-Projection and Experimental Validation",
+   "cite": "Jihwan Cheong, Heewoo Lee, Yongsun Yoo, Pyeongju Kim, Wookyung Lee · 16th European Conference on Synthetic Aperture Radar (EUSAR 2026) · B.4 · pp. 828–833 · 2026",
+   "year": "2026",
+   "doi": null,
+   "url": null,
+   "pdf": null,
+   "image": null
+  },
+  {
+   "id": "pub-2026-conf-eusar-bistatic",
+   "title": "Experimental Demonstration of Bistatic SAR Anti-Jamming Performance against Emulated DRFM Interference",
+   "cite": "Yongsun Yoo, Chanhee Lee, Jihwan Cheong, Pyeongju Kim, Wookyung Lee · 16th European Conference on Synthetic Aperture Radar (EUSAR 2026) · E.4 · pp. 907–911 · 2026",
+   "year": "2026",
+   "doi": null,
+   "url": null,
+   "pdf": null,
+   "image": null
+  },
+  {
+   "id": "pub-2026-conf-kiees-scalloping",
+   "title": "장면 균질성에 따른 Scalloping 보정 안정성 분석",
+   "cite": "김평주, 정지환, 이우경 · 한국전자파학회 동계종합학술대회 · 구두 D-Ⅵ-07 · 2026",
+   "year": "2026",
+   "doi": null,
+   "url": null,
+   "pdf": null,
+   "image": null
+  },
+  {
+   "id": "pub-2026-conf-kiees-bridge",
+   "title": "하위 개구 영상 기반 마이크로 도플러 분석을 이용한 Dwell 모드 위성 SAR 기반 교량 고유진동수 추정",
+   "cite": "유용선, 채수빈, 임태정, 이우경 · 한국전자파학회 동계종합학술대회 · 구두 C-Ⅳ-05 · 2026",
+   "year": "2026",
+   "doi": null,
+   "url": null,
+   "pdf": null,
+   "image": null
+  },
+  {
+   "id": "pub-2026-conf-kiees-autofocus",
+   "title": "블록 단위 자동초점 기법을 이용한 드론 SAR 영상 품질 개선",
+   "cite": "양성민, 조찬희, 문지완, 이우경, 최지훈 · 한국전자파학회 동계종합학술대회 · 포스터 O-Ⅲ-78 · 2026",
+   "year": "2026",
+   "doi": null,
+   "url": null,
+   "pdf": null,
+   "image": null
+  },
+  {
+   "id": "pub-2026-conf-kiees-dual",
+   "title": "딥러닝 모델을 활용한 SAR 영상 영역별 이원화 처리 기법",
+   "cite": "이승형, 이우경 · 한국전자파학회 동계종합학술대회 · 포스터 O-Ⅲ-79 · 2026",
+   "year": "2026",
+   "doi": null,
+   "url": null,
+   "pdf": null,
+   "image": null
+  },
+  {
+   "id": "pub-2026-conf-kiees-phase",
+   "title": "고해상도 광역 SAR 간섭도 영상 생성을 위한 위상 보정 기법 검증",
+   "cite": "민규보, 김평주, 이우경 · 한국전자파학회 동계종합학술대회 · 포스터 O-Ⅲ-80 · 2026",
+   "year": "2026",
+   "doi": null,
+   "url": null,
+   "pdf": null,
+   "image": null
+  },
+  {
    "id": "pub-2025-conf-14-new-similarity-evaluation-method-that-reflects",
    "title": "A new similarity evaluation method that reflects the characteristics of SAR images based on statistical quality measurement",
    "cite": "Taeseung Lee, Changhan Park, Junyoung Ko, Moonsung Huh, Byoungjun Kim, Heewoo Lee, Byungtae Oh, Wookyung Lee · Proc. SPIE 13463, Automatic Target Recognition XXXV (SPIE Defense + Commercial Sensing 2025, Orlando, 13-17 April 2025) 13463 · 2025",
@@ -980,5 +1079,3 @@ const publications = {
   }
  ]
 };
-
-const publicationRange = {"국외전문학술지": 2019, "학술회의 발표": 2021};

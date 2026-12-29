@@ -1,150 +1,244 @@
-const projectGrid = document.querySelector('#project-grid');
-const emptyMessage = document.querySelector('#project-empty');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let projectMotionObserver;
-
-function observeProjectCards() {
-  projectMotionObserver?.disconnect();
-  const cards = [...projectGrid.querySelectorAll('.project-card')];
-  if (reduceMotion || !window.anime || !('IntersectionObserver' in window)) return;
-
-  projectMotionObserver = new IntersectionObserver((entries, observer) => entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    const card = entry.target;
-    card.classList.remove('motion-pending');
-    card.classList.add('is-scanned');
-    window.anime({
-      targets: card,
-      opacity: [0, 1],
-      translateX: [64, 0],
-      duration: 720,
-      delay: (Number(card.dataset.motionIndex) % 3) * 70,
-      easing: 'easeOutCubic',
-      complete: () => { card.style.removeProperty('opacity'); card.style.removeProperty('transform'); },
+(() => {
+  const menu = document.querySelector('.mobile-menu');
+  if (menu) {
+    const toggle = menu.querySelector('summary');
+    menu.addEventListener('toggle', () => {
+      toggle.setAttribute('aria-label', menu.open ? '메뉴 닫기' : '메뉴 열기');
     });
-    observer.unobserve(card);
-  }), { threshold: .12 });
-
-  cards.forEach((card, index) => {
-    card.dataset.motionIndex = index;
-    card.classList.add('motion-pending');
-    projectMotionObserver.observe(card);
-  });
-}
-
-function renderProjects(filter = 'all') {
-  const visible = projects.filter(({ year }) => {
-    if (filter === 'all') return true;
-    if (filter === '2024') return year >= 2024;
-    if (filter === '2022') return year >= 2022 && year <= 2023;
-    return year < 2022;
-  });
-  projectGrid.innerHTML = visible.map((project) => {
-    const number = String(projects.indexOf(project) + 1).padStart(2, '0');
-    const href = `./projects/${project.id}.html`;
-    return `
-    <article class="project-card${project.image ? ' is-featured-project' : ''}">
-      ${project.image ? `<a class="project-media has-image${project.imageFit === 'contain' ? ' is-slide' : ''}" href="${href}" tabindex="-1" aria-hidden="true"><img src="${project.image}" alt="" loading="lazy" /></a>` : ''}
-      <span class="project-index">과제 ${number}</span>
-      <h3><a href="${href}">${project.title}</a></h3>
-      <p>${project.funder}</p>
-      <div class="project-meta"><strong>${project.period || project.year}</strong><a class="card-link" href="${href}">자세히 보기 <span aria-hidden="true">↗</span></a></div>
-    </article>`;
-  }).join('');
-  emptyMessage.hidden = visible.length !== 0;
-  observeProjectCards();
-}
-
-document.querySelectorAll('[data-filter]').forEach((button) => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('[data-filter]').forEach((item) => { item.classList.toggle('is-active', item === button); item.setAttribute('aria-pressed', String(item === button)); });
-    renderProjects(button.dataset.filter);
-  });
-});
-renderProjects('2024');
-
-const publicationList = document.querySelector('#publication-list');
-const publicationSearch = document.querySelector('#publication-search');
-const publicationYear = document.querySelector('#publication-year');
-const publicationCount = document.querySelector('#publication-count');
-const publicationEmpty = document.querySelector('#publication-empty');
-const publicationTypeButtons = [...document.querySelectorAll('[data-pub-type]')];
-const publicationGroups = Object.entries(publications);
-let publicationType = 'all';
-
-publicationYear.innerHTML = `<option value="">전체 연도</option>${[...new Set(publicationGroups.flatMap(([, items]) => items.map((item) => item.year)))].sort((a, b) => b - a).map((year) => `<option value="${year}">${year}</option>`).join('')}`;
-
-function renderPublication(item, number) {
-  const href = `./publications/${item.id}.html`;
-  const media = item.image ? `<a class="publication-media has-image" href="${href}" tabindex="-1" aria-hidden="true"><img src="${item.image}" alt="" loading="lazy" /></a>` : '';
-  const links = [
-    item.doi ? `<a class="publication-link" href="https://doi.org/${item.doi}" target="_blank" rel="noopener" title="doi.org/${item.doi}">DOI <span aria-hidden="true">↗</span></a>` : '',
-    item.pdf ? `<a class="publication-link" href="${item.pdf}" target="_blank" rel="noopener">PDF <span aria-hidden="true">↓</span></a>` : (item.url && !item.doi ? `<a class="publication-link" href="${item.url}" target="_blank" rel="noopener">원문 페이지 ↗</a>` : ''),
-    `<a class="card-link" href="${href}">자세히 보기 <span aria-hidden="true">↗</span></a>`,
-  ].join('');
-  return `<article class="publication-item${item.image ? '' : ' no-media'}"><span>${String(number).padStart(2, '0')}</span>${media}<div class="publication-item-content"><p class="publication-title"><a href="${href}">${item.title}</a></p><p class="publication-meta">${item.cite}</p><div class="publication-links">${links}</div></div></article>`;
-}
-
-function renderPublications() {
-  const normalize = (text) => text.toLowerCase().replace(/[\s\-‐‑–—·]+/g, '');
-  const query = normalize(publicationSearch.value.trim());
-  const year = publicationYear.value;
-  const filtering = Boolean(query || year || publicationType !== 'all');
-  let shown = 0;
-  let total = 0;
-  publicationList.innerHTML = publicationGroups.map(([name, items], groupIndex) => {
-    total += items.length;
-    if (publicationType !== 'all' && name !== publicationType) return '';
-    const visible = items.filter((item) => (!year || item.year === year) && (!query || normalize(`${item.title} ${item.cite}`).includes(query)));
-    if (!visible.length) return '';
-    shown += visible.length;
-    return `
-  <details class="publication-group" ${filtering || groupIndex === 0 ? 'open' : ''}>
-    <summary>${name}<span>${visible.length}건${visible.length !== items.length ? ` / ${items.length}건` : ''}</span></summary>
-    <div class="publication-items">${visible.map((item) => renderPublication(item, items.indexOf(item) + 1)).join('')}</div>
-  </details>`;
-  }).join('');
-  publicationCount.textContent = filtering ? `${shown}건 표시 · 전체 ${total}건` : `전체 ${total}건`;
-  publicationEmpty.hidden = shown !== 0;
-}
-
-publicationSearch.addEventListener('input', renderPublications);
-publicationYear.addEventListener('change', renderPublications);
-publicationTypeButtons.forEach((button) => button.addEventListener('click', () => {
-  publicationType = button.dataset.pubType;
-  publicationTypeButtons.forEach((item) => { const active = item === button; item.classList.toggle('is-active', active); item.setAttribute('aria-pressed', String(active)); });
-  renderPublications();
-}));
-renderPublications();
-
-const mobileMenu = document.querySelector('.mobile-menu');
-mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { mobileMenu.open = false; }));
-if (mobileMenu) {
-  const menuToggle = mobileMenu.querySelector('summary');
-  mobileMenu.addEventListener('toggle', () => menuToggle.setAttribute('aria-label', mobileMenu.open ? '메뉴 닫기' : '메뉴 열기'));
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && mobileMenu.open) { mobileMenu.open = false; menuToggle.focus(); } });
-  document.addEventListener('pointerdown', (event) => { if (mobileMenu.open && !mobileMenu.contains(event.target)) mobileMenu.open = false; }); // iOS는 일반 영역 탭에 click을 안 보냄
-}
-
-const revealItems = document.querySelectorAll('.reveal');
-const reveal = (element, index = 0) => {
-  element.classList.add('is-visible');
-  if (window.anime && !reduceMotion) {
-    window.anime({ targets: element, opacity: [0, 1], translateY: [16, 0], duration: 620, delay: Math.min(index * 45, 180), easing: 'easeOutCubic' });
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      toggle.focus();
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('focusin', event => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
   }
-};
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries, instance) => entries.forEach((entry) => {
-    if (entry.isIntersecting) { reveal(entry.target, [...revealItems].indexOf(entry.target)); instance.unobserve(entry.target); }
-  }), { threshold: .1 });
-  revealItems.forEach((item) => observer.observe(item));
-} else revealItems.forEach(reveal);
 
-const sectionLinks = [...document.querySelectorAll('.desktop-nav a')];
-const sections = sectionLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-if ('IntersectionObserver' in window) {
-  const navObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (entry.isIntersecting) sectionLinks.forEach((link) => link.classList.toggle('is-current', link.getAttribute('href') === `#${entry.target.id}`));
-  }), { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
-  [document.querySelector('.hero'), ...sections].filter(Boolean).forEach((section) => navObserver.observe(section)); // .hero: 맨 위로 오면 강조 해제
-}
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('.copy-button');
+    if (!button) return;
+    const source = document.getElementById(button.dataset.copy);
+    if (!source) return;
+    try {
+      await navigator.clipboard.writeText(source.textContent.trim());
+      button.textContent = '복사했습니다';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = '선택한 내용을 복사해 주세요';
+    }
+    window.setTimeout(() => { button.textContent = button.dataset.label; }, 2000);
+  });
+
+  window.addEventListener('pagehide', () => {
+    document.querySelectorAll('video').forEach(video => video.pause());
+  });
+
+  if (!document.getElementById('lab-films')) return;
+  const player = document.getElementById('lab-player');
+  const cover = document.querySelector('.film-cover');
+  const filmLink = document.querySelector('.film-link');
+  const message = document.querySelector('.film-message');
+
+  function showVideoError() {
+    message.textContent = '영상을 열 수 없습니다. 제목을 눌러 다시 시도해 주세요.';
+    message.hidden = false;
+  }
+
+  function toggleFilm(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const keyboard = event.detail === 0;
+    message.hidden = true;
+    cover.hidden = true;
+    player.hidden = false;
+    if (!player.hasAttribute('src') || player.error) {
+      player.src = cover.href;
+    } else if (!player.paused) {
+      player.pause();
+      return;
+    }
+    player.play().catch(error => {
+      if (error.name === 'NotAllowedError') {
+        message.textContent = '영상 아래쪽의 재생 버튼을 눌러 주세요.';
+        message.hidden = false;
+      } else if (error.name !== 'AbortError') {
+        showVideoError();
+      }
+    });
+    if (event.currentTarget === cover || keyboard) player.focus({ preventScroll: true });
+    const bounds = player.getBoundingClientRect();
+    if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+      player.scrollIntoView({ block: 'center' });
+    }
+  }
+
+  cover.addEventListener('click', toggleFilm);
+  filmLink.addEventListener('click', toggleFilm);
+  player.addEventListener('error', showVideoError);
+  player.addEventListener('playing', () => { message.hidden = true; });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !player.paused && !document.fullscreenElement && !document.pictureInPictureElement) {
+        player.pause();
+      }
+    });
+    observer.observe(player);
+  }
+
+  const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  const twoDigits = n => String(n).padStart(2, '0');
+
+  function bindFilters(selector, key, update) {
+    const buttons = [...document.querySelectorAll(selector)];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const item of buttons) {
+          item.classList.toggle('is-active', item === button);
+          item.setAttribute('aria-pressed', String(item === button));
+        }
+        update(button.dataset[key]);
+      });
+    }
+  }
+
+  const projectGrid = document.getElementById('project-grid');
+  const projectRanges = {
+    all: () => true,
+    2024: year => year >= 2024,
+    2022: year => year >= 2022 && year <= 2023,
+    older: year => year < 2022
+  };
+
+  function renderProjects(period) {
+    const rows = projects.filter(project => projectRanges[period](project.year));
+    projectGrid.innerHTML = rows.map(project => {
+      const href = './projects/' + project.id + '.html';
+      const title = escape(project.title);
+      const number = twoDigits(projects.indexOf(project) + 1);
+      const imageClass = project.imageFit === 'contain' ? ' is-slide' : '';
+      const media = project.image
+        ? `<a class="project-media has-image${imageClass}" href="${href}" tabindex="-1" aria-hidden="true">
+             <img src="${project.image}" alt="" loading="lazy" />
+           </a>` : '';
+      return `<article class="project-card${project.image ? ' is-featured-project' : ''}">
+        ${media}
+        <span class="project-index">과제 ${number}</span>
+        <h3><a href="${href}">${title}</a></h3>
+        <p>${escape(project.funder)}</p>
+        <div class="project-meta"><strong>${escape(project.period || project.year)}</strong>
+          <a class="card-link" href="${href}" aria-label="${title} 자세히 보기">자세히 보기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>`;
+    }).join('');
+    document.getElementById('project-empty').hidden = rows.length !== 0;
+  }
+  bindFilters('[data-filter]', 'filter', renderProjects);
+  renderProjects('2024');
+
+  const list = document.getElementById('publication-list');
+  const search = document.getElementById('publication-search');
+  const year = document.getElementById('publication-year');
+  const count = document.getElementById('publication-count');
+  const groups = Object.entries(publications);
+  const records = Object.values(publications).flat();
+  const years = [...new Set(records.map(item => item.year))].sort((a, b) => b - a);
+  year.add(new Option('전체 연도', ''));
+  for (const value of years) year.add(new Option(value, value));
+  let type = 'all';
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s\-‐‑–—·.,()]/g, '');
+  const index = new Map(records.map(item => [
+    item, normalize([item.title, item.cite, item.doi, item.year].filter(Boolean).join(' '))
+  ]));
+
+  function publicationItem(item, number) {
+    const href = './publications/' + item.id + '.html';
+    const title = escape(item.title);
+    const media = item.image
+      ? `<a class="publication-media has-image" href="${href}" tabindex="-1" aria-hidden="true">
+          <img src="${item.image}" alt="" loading="lazy" />
+        </a>` : '';
+    const links = [];
+    function external(url, label) {
+      links.push(`<a class="publication-link" href="${escape(url)}" target="_blank" rel="noopener"
+        aria-label="${title} ${label} 새 창에서 열기">${label} <span aria-hidden="true">↗</span></a>`);
+    }
+    if (item.doi) external('https://doi.org/' + item.doi, 'DOI');
+    if (item.pdf) external(item.pdf, 'PDF');
+    else if (item.url && !item.doi) external(item.url, '원문');
+    return `<article class="publication-item${item.image ? '' : ' no-media'}">
+      <span>${twoDigits(number)}</span>${media}
+      <div class="publication-item-content">
+        <p class="publication-title"><a href="${href}">${title}</a></p>
+        <p class="publication-meta">${escape(item.cite)}</p>
+        <div class="publication-links">${links.join('')}
+          <a class="card-link" href="${href}" aria-label="${title} 자세히 보기">자세히 보기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderPublications() {
+    const words = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    const filtered = Boolean(words.length || year.value || type !== 'all');
+    const expanded = new Set([...list.querySelectorAll('.publication-more[aria-expanded="true"]')].map(btn => btn.dataset.group));
+    let shown = 0;
+    list.innerHTML = groups.map(([name, items], i) => {
+      if (type !== 'all' && type !== name) return '';
+      const hits = items.filter(item => (!year.value || year.value === item.year)
+        && words.every(word => index.get(item).includes(word)));
+      if (!hits.length) return '';
+      const latest = hits[0].year;
+      const current = hits.filter(item => item.year === latest);
+      const previous = hits.filter(item => item.year !== latest);
+      const fold = !filtered && previous.length > 0;
+      const isOpen = expanded.has(name);
+      shown += hits.length;
+      const rows = group => group.map(item => publicationItem(item, items.indexOf(item) + 1)).join('');
+      const archive = fold ? `<div id="earlier-${i}" ${isOpen ? '' : 'hidden'}>${rows(previous)}</div>
+        <button type="button" class="publication-more" aria-controls="earlier-${i}" data-group="${name}"
+          data-count="${previous.length}" aria-expanded="${isOpen}">${isOpen ? '이전 실적 접기' : '이전 실적 ' + previous.length + '건 더 보기'}</button>` : '';
+      return `<details class="publication-group" open>
+        <summary>${name}<span>${hits.length}건</span></summary>
+        <div class="publication-items">${rows(fold ? current : hits)}${archive}</div>
+      </details>`;
+    }).join('');
+    count.textContent = filtered ? `검색 결과 ${shown}건 · 전체 ${records.length}건` : `전체 ${records.length}건`;
+    document.getElementById('publication-empty').hidden = shown !== 0;
+  }
+
+  list.addEventListener('click', event => {
+    const button = event.target.closest('.publication-more');
+    if (!button) return;
+    const archive = document.getElementById(button.getAttribute('aria-controls'));
+    const opening = archive.hidden;
+    archive.hidden = !opening;
+    button.setAttribute('aria-expanded', String(opening));
+    button.textContent = opening ? '이전 실적 접기' : `이전 실적 ${button.dataset.count}건 더 보기`;
+    if (opening) {
+      const first = archive.querySelector('.publication-title a');
+      if (event.detail === 0) first.focus({ preventScroll: true });
+      archive.scrollIntoView({ block: 'start' });
+    } else {
+      button.scrollIntoView({ block: 'center' });
+    }
+  });
+  search.addEventListener('input', renderPublications);
+  year.addEventListener('change', renderPublications);
+  bindFilters('[data-pub-type]', 'pubType', value => {
+    type = value;
+    renderPublications();
+  });
+  renderPublications();
+})();
