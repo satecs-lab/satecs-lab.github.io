@@ -173,6 +173,14 @@ h2 span { color: var(--accent-text); }
 .research-media, .project-media, .publication-media { display: block; position: relative; overflow: hidden; color: var(--accent-text); background-color: var(--bg); outline: 1px solid oklch(1 0 0 / .1); }
 .research-media { aspect-ratio: 16 / 10; border-bottom: 1px solid var(--line); }
 .research-media.is-slide img { object-fit: contain; padding: 14px; background: #fff; }
+.research-media.drone-sar { background: #fff; }
+.research-media.drone-sar img {
+  width: calc(100% - 28px);
+  height: auto;
+  aspect-ratio: 2.14;
+  margin: auto;
+  object-position: left center;
+}
 
 .research-card-body { display: flex; min-height: 218px; flex-direction: column; padding: 24px 28px 26px; }
 .research-card-body > span { display: block; margin-bottom: 26px; color: var(--accent-text); font: 500 .8rem/1 var(--sans); }
